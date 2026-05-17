@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Arafater Rahman — Mechanical Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ... (All your original CSS remains the same) ... */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--accent:#C8A96E;--bg:#141414;--bg2:#1C1C1C;--bg3:#242424;--text:#E8E4DC;--muted:#888;--border:rgba(200,169,110,0.2)}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(20,20,20,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:54px;flex-wrap:wrap;gap:6px}
+.nav-brand{font-family:'Playfair Display',serif;font-size:17px;color:var(--accent);font-weight:700;white-space:nowrap}
+.nav-links{display:flex;gap:0;flex-wrap:wrap;align-items:center}
+.nav-links a{color:var(--muted);font-size:11.5px;padding:4px 8px;text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+
+/* HERO & SLIDER */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 100px;position:relative;overflow:hidden}
+.backdrop{position:absolute;inset:0;z-index:0}
+.backdrop-img{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity 0.8s ease-in-out}
+.backdrop-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.58)}
+.slider-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.13);border:1px solid rgba(255,255,255,0.22);color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.slider-btn.prev{left:14px}.slider-btn.next{right:14px}
+.slider-dots{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:10}
+.slider-dot{width:7px;height:7px;border-radius:4px;border:none;background:rgba(255,255,255,0.3);cursor:pointer;padding:0;transition:all 0.3s}
+.slider-dot.active{width:22px;background:var(--accent)}
+
+/* CARDS & LAYOUT */
+.container{max-width:1000px;margin:0 auto;padding:0 24px}
+section{padding:80px 0}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:22px 26px;position:relative}
+.section-title{margin-bottom:36px;display:flex;align-items:center;gap:14px}
+.section-title-bar{width:36px;height:2px;background:var(--accent);flex-shrink:0}
+.section-title h2{font-size:26px;font-weight:700;color:var(--text);font-family:'Playfair Display',serif}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.tag{font-size:11px;padding:3px 10px;border-radius:20px;background:rgba(200,169,110,0.12);color:var(--accent);border:1px solid rgba(200,169,110,0.28)}
+
+/* ADMIN STYLES - NEW */
+#admin-toolbar { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; gap: 10px; }
+.admin-btn { padding: 10px 15px; border-radius: 50px; border: none; cursor: pointer; font-weight: bold; background: var(--accent); color: #000; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+.edit-mode [contenteditable="true"] { outline: 1px dashed var(--accent); min-width: 20px; display: inline-block; }
+.edit-mode .add-btn { display: block; }
+.add-btn { display: none; margin: 20px auto; padding: 10px 20px; background: none; border: 1px dashed var(--accent); color: var(--accent); cursor: pointer; border-radius: 8px; width: 100%; }
+.delete-btn { display: none; position: absolute; top: -10px; right: -10px; background: #ff4444; color: white; border: none; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; z-index: 5; }
+.edit-mode .delete-btn { display: block; }
+.hero-content { position: relative; z-index: 5; }
+.avatar img { cursor: pointer; }
+.proj-img { cursor: pointer; min-height: 100px; background: #333; }
+
+/* ... (Remaining Publication/Skill styles from your original) ... */
+.pub-item { background:var(--bg2); border:1px solid var(--border); border-radius:10px; padding:14px 18px; display:flex; gap:14px; align-items:flex-start; position: relative; }
+.proj-inner { display:grid; grid-template-columns:1fr 170px; gap:20px; align-items:flex-start; }
+@media(max-width:700px){ .grid-2, .proj-inner { grid-template-columns: 1fr!important; } }
+</style>
+</head>
+<body id="portfolio-body">
+
+<div id="admin-toolbar">
+  <button class="admin-btn" onclick="toggleEditMode()">🛠️ Toggle Edit Mode</button>
+  <button class="admin-btn" id="save-btn" style="display:none; background: #4CAF50;" onclick="saveChanges()">💾 Copy Updated HTML</button>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand" contenteditable="true">Arafater Rahman</div>
+    <div class="nav-links">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#research">Research</a><a href="#work">Work</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="backdrop" id="backdrop" onclick="changeBackdrop(event)">
+    <div class="backdrop-img active" id="slide-0" style="background-image:url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80');opacity:1"></div>
+    <div class="backdrop-overlay"></div>
+  </div>
+  
+  <div class="hero-content">
+    <div class="avatar" onclick="changeAvatar()">
+      <img id="user-avatar" src="images/avatar.jpg" alt="Arafater Rahman" onerror="this.src='https://ui-avatars.com/api/?name=Arafat&background=C8A96E&color=141414&size=128'"/>
+    </div>
+    <div class="hero-card">
+      <p class="hero-label">Portfolio</p>
+      <h1 class="hero-name" contenteditable="true">Hi, I am <span>Arafater Rahman</span></h1>
+      <p class="hero-title" contenteditable="true">M.A.Sc. | EIT | LEED AP(BD+C) | Mechanical Engineer</p>
+      <p class="hero-tagline" contenteditable="true">Engineering with precision. Innovating with purpose.</p>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <section id="research">
+    <div class="section-title"><div class="section-title-bar"></div><h2>Research Projects</h2></div>
+    <div class="proj-grid" id="research-list">
+      
+      <div class="card">
+        <button class="delete-btn" onclick="this.parentElement.remove()">×</button>
+        <div class="proj-inner">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+              <div class="proj-title" contenteditable="true">Fatigue Bending & FEA Validation</div>
+              <span class="proj-year" contenteditable="true">2022–2024</span>
+            </div>
+            <p class="proj-desc" contenteditable="true">Conducted experimental fatigue bending tests using a harrow testing system. Developed and validated FEA models using ANSYS for structural performance prediction.</p>
+          </div>
+          <img class="proj-img" src="https://images.unsplash.com/photo-1535332333039-2d294a029672?auto=format&fit=crop&q=80" onclick="updateImg(this)" alt="Project">
+        </div>
+      </div>
+
+    </div>
+    <button class="add-btn" onclick="addResearch()">+ Add New Research Project</button>
+  </section>
+
+  <section id="publications">
+    <div class="section-title"><div class="section-title-bar"></div><h2>Publications</h2></div>
+    <div class="pub-list" id="pub-list">
+      <div class="pub-item">
+        <button class="delete-btn" onclick="this.parentElement.remove()">×</button>
+        <div class="pub-icon journal">📄</div>
+        <div>
+          <p class="pub-title" contenteditable="true">Multifunctional Inks in Aerosol Jet Printing</p>
+          <p class="pub-venue" contenteditable="true">Frontiers in Manufacturing Technology, 2025</p>
+        </div>
+      </div>
+    </div>
+    <button class="add-btn" onclick="addPublication()">+ Add New Publication</button>
+  </section>
+</div>
+
+<script>
+let isEditMode = false;
+
+function toggleEditMode() {
+  isEditMode = !isEditMode;
+  document.body.classList.toggle('edit-mode');
+  document.querySelectorAll('[contenteditable]').forEach(el => el.contentEditable = isEditMode);
+  document.getElementById('save-btn').style.display = isEditMode ? 'block' : 'none';
+  alert(isEditMode ? "Admin Mode Active: Click any text to edit, click images to change URLs." : "Admin Mode Disabled.");
+}
+
+function updateImg(imgEl) {
+  if(!isEditMode) return;
+  const newUrl = prompt("Enter Image URL:", imgEl.src);
+  if(newUrl) imgEl.src = newUrl;
+}
+
+function changeAvatar() {
+  if(!isEditMode) return;
+  const img = document.getElementById('user-avatar');
+  const newUrl = prompt("Enter Avatar Image URL:", img.src);
+  if(newUrl) img.src = newUrl;
+}
+
+function changeBackdrop(e) {
+  if(!isEditMode) return;
+  const bg = document.getElementById('slide-0');
+  const currentUrl = bg.style.backgroundImage.slice(5, -2);
+  const newUrl = prompt("Enter Backdrop Image URL:", currentUrl);
+  if(newUrl) bg.style.backgroundImage = `url('${newUrl}')`;
+}
+
+function addResearch() {
+  const container = document.getElementById('research-list');
+  const html = `
+    <div class="card">
+      <button class="delete-btn" onclick="this.parentElement.remove()">×</button>
+      <div class="proj-inner">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+            <div class="proj-title" contenteditable="true">New Project Title</div>
+            <span class="proj-year" contenteditable="true">2026</span>
+          </div>
+          <p class="proj-desc" contenteditable="true">Enter project description here...</p>
+        </div>
+        <img class="proj-img" src="https://via.placeholder.com/170x120" onclick="updateImg(this)" alt="Project">
+      </div>
+    </div>`;
+  container.insertAdjacentHTML('beforeend', html);
+}
+
+function addPublication() {
+  const container = document.getElementById('pub-list');
+  const html = `
+    <div class="pub-item">
+      <button class="delete-btn" onclick="this.parentElement.remove()">×</button>
+      <div class="pub-icon journal">📄</div>
+      <div>
+        <p class="pub-title" contenteditable="true">New Publication Title</p>
+        <p class="pub-venue" contenteditable="true">Journal Name, Year</p>
+      </div>
+    </div>`;
+  container.insertAdjacentHTML('beforeend', html);
+}
+
+function saveChanges() {
+  // Turn off edit mode styling before saving
+  document.body.classList.remove('edit-mode');
+  document.querySelectorAll('[contenteditable]').forEach(el => el.contentEditable = false);
+  
+  const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  navigator.clipboard.writeText(fullHtml).then(() => {
+    alert("Full website code copied to clipboard! Paste this into your index.html file and push to GitHub.");
+  });
+}
+</script>
+</body>
+</html>
